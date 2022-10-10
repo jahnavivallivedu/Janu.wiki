@@ -1,6 +1,6 @@
 # file
 ## file
-**syntax**
-**example**
-**code  snippet**
-**output**
+**syntax**  
+**example**  
+**code  snippet**  
+**output**  
