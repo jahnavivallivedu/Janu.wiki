@@ -1,11 +1,11 @@
 # file
 ## file
 **syntax**  
-`class class handle`
-**example**  
+`class class handle`  
+**example**    
 **code  snippet**  
 **output**   
-`echo"Hi" `
+`echo"Hi" `-syntax
 ```
 module tb;
 int a;
