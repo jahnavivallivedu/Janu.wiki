@@ -20,6 +20,13 @@ module wait_example;
   end
 endmodule
 ~~~
+In the code triggering and waiting of an event takes place at same time at 0ns.wait will trigger the event whereas "@" cannot detect the triggering  
+**code output:**   
+<img width="814" alt="wait sc 1 b2" src="https://user-images.githubusercontent.com/113413253/195279389-26f997ba-0082-47ef-8540-f1545eec51c3.png">  
+In the output we can see that triggering and waiting of an event takes place at same time at 0ns then wait can detect the triggering so it displays the statement event is triggered using wait where as @ cannot detect the triggering so the display statement below wait is not executed.
+
+
+
 # wait_order():
 wait_order() method is used to specify the events to be triggered in a particular order. It block the processes until all the events are  triggered in the specified order.  
 **syntax:**  
@@ -36,11 +43,46 @@ In the above example the events will get triggered in the order e1 then e3 and t
 **Example:**  
 ` wait_order(e1,e3,e2) `  
 `else display("events are out of order"); `
-
-
-
 In this example, if events are not triggered in the given order a user message in else statement is displayed, instead of run time error being generated.  
-**code  snippet:**   
+**code  snippet:**  
+~~~
+module events_ex;
+  event e1; //declaring event e1
+  event e2; //declaring event e2
+  event e3; //declaring event e3
+  
+  initial begin
+    fork
+      //process-1, triggers the event e1
+      begin
+        #6;
+        $display($time,"\tTriggering The Event e3");
+        ->e3;
+      end
+      //process-2, triggers the event e2
+      begin
+        #2;
+        $display($time,"\tTriggering The Event e1");
+        ->e1;
+      end
+      //process-3, triggers the event e3
+      begin
+        #8;
+        $display($time,"\tTriggering The Event e2");
+        ->e2;
+      end
+      //process-4, wait for the events to trigger in order of e1,e3 and e2
+      begin
+        $display($time,"\tWaiting for the Event's to trigger");
+        wait_order(e1,e3,e2)
+          $display($time,"\tEvent's triggered Inorder");
+        else
+          $display($time,"\tEvent's triggered Out-Of-Order");
+      end
+    join
+  end
+endmodule  
+~~~ 
 
 
 
