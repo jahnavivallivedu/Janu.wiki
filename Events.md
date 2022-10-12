@@ -23,7 +23,7 @@ endmodule
 In the code triggering and waiting of an event takes place at same time at 0ns.wait will trigger the event whereas "@" cannot detect the triggering  
 **code output:**   
 <img width="814" alt="wait sc 1 b2" src="https://user-images.githubusercontent.com/113413253/195279389-26f997ba-0082-47ef-8540-f1545eec51c3.png">  
-In the output we can see that triggering and waiting of an event takes place at same time at 0ns then wait can detect the triggering so it displays the statement event is triggered using wait where as @ cannot detect the triggering so the display statement below wait is not executed.
+In the output we can see that triggering and waiting of an event takes place at same time at 0ns then wait can detect the triggering so it displays the statement 'event is triggered using wait "where as @ cannot detect the triggering so the display statement below @ is not executed.
 
 
 
@@ -46,7 +46,7 @@ In the above example the events will get triggered in the order e1 then e3 and t
 In this example, if events are not triggered in the given order a user message in else statement is displayed, instead of run time error being generated.  
 **code  snippet:**  
 ~~~
-module events_ex;
+module wait_order;
   event e1; //declaring event e1
   event e2; //declaring event e2
   event e3; //declaring event e3
