@@ -120,8 +120,78 @@ endmodule
 ```   
 In the above code events a,b are declared then a,b events are merged by b=a.  
 **code output:**  
-<img width="252" alt="merge e" src="https://user-images.githubusercontent.com/113413253/195529401-4e2da087-b741-4014-ab9f-4ce1bed3e227.png">
-Merging events is not supported by questa simulator so it is executed in EDA that too only using cadence tool to get output. Actually event b should trigger at 30ns and event a should trigger at 50ns but we merged event a to event b so event a is also triggered at 30 ns instead of 50 ns. So both the events a,b are triggered at same time i.e at 30ns
+<img width="252" alt="merge e" src="https://user-images.githubusercontent.com/113413253/195529401-4e2da087-b741-4014-ab9f-4ce1bed3e227.png">  
+Merging events is not supported by questa simulator so it is executed in EDA that too only using cadence tool to get output. Actually event b should trigger at 30ns and event a should trigger at 50ns but we merged event a to event b so event a is also triggered at 30 ns instead of 50 ns. So both the events a,b are triggered at same time i.e at 30ns  
+# Blocking and Nonblocking events:  
+## Blocking event
+Generally blocking events are triggered using -> operator. Blocking events work in active region so when waiting of an event and triggering of an event takes place at same time then @ operator block the process still event is triggered so in this way -> operator block the events when waiting of an event and triggering of an event takes place at same time .But we can use wait operator to avoid this blocking.  
+**syntax:**  
+`-> event name`  
+**Example:** 
+event BJT;
+-> BJT; // event triggered using blocking triggering//  
+**code snippet:**  
+```  
+module blocking_event;
+  event BJT;
+  initial begin 
+    $display($time,"\t triggering the event");
+    ->BJT;
+  end 
+  initial begin
+    $display($time,"\t waiting for the event using wait");
+    wait(BJT.triggered);
+    $display($time,"\t event BJT is triggered using wait");
+  end
+  initial begin
+    $display($time,"\t waiting for the event using @");
+    @(BJT.triggered);
+    $display($time,"\t event BJT is triggered using @");
+  end
+endmodule  
+```   
+**code output:**  
+  
+
+<img width="493" alt="block e" src="https://user-images.githubusercontent.com/113413253/195558903-33c7d17d-3c71-454e-9186-3142aee2c600.png">  
+As event BJT is declared using blocking triggering -> BJT.AS blocking triggering and @ both work in active region so when triggering and waiting of an event takes place at same time at 0ns by using @ operator it block the statement "event BJT is triggered using  @", below @(BJT.triggered)But we can use  wait(BJT.triggered) to detect the triggering so it displays the statement "event BJT is triggered using @".  
+## Non blocking event:  
+Non blocking event is triggered using ->> operator. As non blocking event triggering works in non blocking region and wait or @ works in active region so even though when waiting of an event and triggering of an event takes place at same time so @ does not blocks the process so --> is called as non blocking triggering. This is the difference between blocking and non blocking events.
+**syntax:**  
+`->>event name`   
+**Example:**  
+event BJT;
+->> BJT; // event triggered using non blocking triggering//   
+**code snippet**  
+```  
+module non_blocking;
+  event BJT;
+  initial begin 
+    $display($time,"\t triggering the event");
+    ->>BJT;
+  end 
+  initial begin
+    $display($time,"\t waiting for the event using wait");
+    wait(BJT.triggered);
+    $display($time,"\t event BJT is triggered using wait");
+  end
+  initial begin
+    $display($time,"\t waiting for the event using @");
+    @(BJT.triggered);
+    $display($time,"\t event BJT is triggered using @");
+  end
+endmodule  
+```  
+In the above code event BJT is declared using non blocking triggering ->>BJT so even though when waiting of an event and triggering of an event takes place at same time so @ does not blocks the process as non blocking triggering works in non blocking region where @ works in active region so @ unblock the process below the  @(BJT.triggered);  
+**code ouput:**  
+<img width="477" alt="non block e" src="https://user-images.githubusercontent.com/113413253/195565988-dff46412-3239-438b-a662-24d4f30aa056.png">   
+As in the code BJT is declared using non blocking triggering ->>BJT so even though both waiting of an event and triggering of an event takes place at same time then @ does not  block the process so statement " event BJT is triggered using @" below @(BJT.triggered); whereas in case of blocking event it block the process so statement " event BJT is triggered using @" is not displayed .This is the main difference between blocking and non blocking event triggering.
+
+
+
+
+
+
 
 
 
