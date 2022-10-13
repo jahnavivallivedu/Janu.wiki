@@ -88,7 +88,18 @@ In  the above code events e1,e2,e3 are declared, using wait_order we are specify
 <img width="1495" alt="wo 1" src="https://user-images.githubusercontent.com/113413253/195480355-a23a3202-e024-4be1-b5cd-4dbde4aad5c8.png">    
 As we are using questa simulator in terminal so it does not supports wait_order so we are getting syntax error.so EDA playground is used with synopsis tool to get output. Lets see the EDA output below  
 <img width="478" alt="wo eda" src="https://user-images.githubusercontent.com/113413253/195482035-3948abde-96ec-4217-992a-a0cdae42fc5a.png">  
-In the output as e1 is at 2ns so it gets triggered first then e3 is at 6ns so next e3 is triggered similarly e2 is triggered at 8ns .so all the events are triggered in the given order e1->e3->e2.so the statement below the wait_order "events triggered in-order " gets executed otherwise else statement "events triggered out-of-order" gets executed.
+In the output as e1 is at 2ns so it gets triggered first then e3 is at 6ns so next e3 is triggered similarly e2 is triggered at 8ns .so all the events are triggered in the given order e1->e3->e2.so the statement below the wait_order "events triggered in-order " gets executed otherwise else statement "events triggered out-of-order" gets executed.  
+# Merging events
+In merging events one event variable is assigned to another variable then another event variable is also triggered at same time when first event is triggered due to merging. It means when second event variable is assigned to first event variable then second event variable waits and block the processes until the first event variable is triggered.  
+**syntax:**  
+`event variable 1=event variable 2;`
+**Example:**  
+~~~  
+event a;
+event b;
+event b=a; // Merging events a and b
+
+
 
 
 
