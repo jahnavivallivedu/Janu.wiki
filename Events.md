@@ -154,11 +154,17 @@ endmodule
   
 
 <img width="493" alt="block e" src="https://user-images.githubusercontent.com/113413253/195558903-33c7d17d-3c71-454e-9186-3142aee2c600.png">  
-As event BJT is declared using blocking triggering -> BJT.AS blocking triggering and @ both work in active region so when triggering and waiting of an event takes place at same time at 0ns by using @ operator it block the statement "event BJT is triggered using  @", below @(BJT.triggered)But we can use  wait(BJT.triggered) to detect the triggering so it displays the statement "event BJT is triggered using @".  
-## Non blocking event:  
-Non blocking event is triggered using ->> operator. As non blocking event triggering works in non blocking region and wait or @ works in active region so even though when waiting of an event and triggering of an event takes place at same time so @ does not blocks the process so --> is called as non blocking triggering. This is the difference between blocking and non blocking events.
+As event BJT is declared using blocking triggering -> BJT.AS blocking triggering and @ both work in active region so when triggering and waiting of an event takes place at same time at 0ns by using @ operator it block the statement "event BJT is triggered using  @", below @(BJT.triggered)But we can use  wait(BJT.triggered) to detect the triggering so it displays the statement "event BJT is triggered using @".
+  
+## Non blocking event  
+    
+
+
+Non blocking event is triggered using ->> operator. As non blocking event triggering works in non blocking region and wait or @ works in active region so even though when waiting of an event and triggering of an event takes place at same time so @ does not blocks the process so --> is called as non blocking triggering. This is the difference between blocking and non blocking events.  
+
 **syntax:**  
-`->>event name`   
+ `->>event name`  
+ 
 **Example:**  
 event BJT;
 ->> BJT; // event triggered using non blocking triggering//   
