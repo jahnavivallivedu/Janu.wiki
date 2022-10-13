@@ -33,13 +33,12 @@ wait_order() method is used to specify the events to be triggered in a particula
 **wait_order(event_1,event_2....event_n);**  
 **Example:**  
 ~~~ 
-event e1;  
 event e1;     
 event e2;  
 event e3; 
 wait_order(e1,e3,e2); 
 ~~~ 
-In the above example the events will get triggered in the order e1 then e3 and then e2 ,then only process gets executed otherwise it block the process. If we have specified the order and events are not executed in the order we have given then run time error is generated. To avoid this error we can use else statement so we can get user message under else if events are not triggered in the order. Lets see with example  
+In the above example the events will get triggered in the order e1 then e3 and then e2 ,then only process gets executed otherwise it block the process. If we have specified the order and events are not executed in the order  then run time error is generated. To avoid this error we can use else statement so we can get user message under else if events are not triggered in the order. Lets see with example  
 **Example:**  
 ` wait_order(e1,e3,e2) `  
 `else display("events are out of order"); `
@@ -92,8 +91,9 @@ In the output as e1 is at 2ns so it gets triggered first then e3 is at 6ns so ne
 # Merging events
 In merging events one event variable is assigned to another variable then another event variable is also triggered at same time when first event is triggered due to merging. It means when second event variable is assigned to first event variable then second event variable waits and block the processes until the first event variable is triggered.  
 **syntax:**  
-`event variable 1=event variable 2;`
+`event variable 1=event variable 2;`  
 **Example:**   
+
 event a;
 event b;
 event b=a; // Merging events a and b  
@@ -127,9 +127,11 @@ Merging events is not supported by questa simulator so it is executed in EDA tha
 Generally blocking events are triggered using -> operator. Blocking events work in active region so when waiting of an event and triggering of an event takes place at same time then @ operator block the process still event is triggered so in this way -> operator block the events when waiting of an event and triggering of an event takes place at same time .But we can use wait operator to avoid this blocking.  
 **syntax:**  
 `-> event name`  
-**Example:** 
-event BJT;
--> BJT; // event triggered using blocking triggering//  
+**Example:**   
+event BJT;  
+-> BJT; // event triggered using blocking triggering// 
+
+ 
 **code snippet:**  
 ```  
 module blocking_event;
@@ -166,8 +168,9 @@ Non blocking event is triggered using ->> operator. As non blocking event trigge
  `->>event name`  
  
 **Example:**  
-event BJT;
-->> BJT; // event triggered using non blocking triggering//   
+event BJT;  
+->> BJT; // event triggered using non blocking triggering// 
+  
 **code snippet**  
 ```  
 module non_blocking;
