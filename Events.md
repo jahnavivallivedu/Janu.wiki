@@ -93,11 +93,35 @@ In the output as e1 is at 2ns so it gets triggered first then e3 is at 6ns so ne
 In merging events one event variable is assigned to another variable then another event variable is also triggered at same time when first event is triggered due to merging. It means when second event variable is assigned to first event variable then second event variable waits and block the processes until the first event variable is triggered.  
 **syntax:**  
 `event variable 1=event variable 2;`
-**Example:**  
-~~~  
+**Example:**   
 event a;
 event b;
-event b=a; // Merging events a and b
+event b=a; // Merging events a and b  
+** code snippet :**   
+``` 
+module merge_events;
+  event a,b;
+  initial begin
+    fork
+    #50 ->a; 
+    #30 ->b;
+    #20 b = a;
+      begin 
+        wait(a.triggered);
+        $display("[%0t] event a is done",$time);
+       end    
+         begin 
+           wait(b.triggered);
+           $display("[%0t] event b is done ",$time);
+         end
+    join
+  end
+endmodule  
+```   
+In the above code events a,b are declared then a,b events are merged by b=a.  
+**code output:**  
+<img width="252" alt="merge e" src="https://user-images.githubusercontent.com/113413253/195529401-4e2da087-b741-4014-ab9f-4ce1bed3e227.png">
+Merging events is not supported by questa simulator so it is executed in EDA that too only using cadence tool to get output. Actually event b should trigger at 30ns and event a should trigger at 50ns but we merged event a to event b so event a is also triggered at 30 ns instead of 50 ns. So both the events a,b are triggered at same time i.e at 30ns
 
 
 
