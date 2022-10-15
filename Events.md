@@ -162,7 +162,7 @@ As event BJT is declared using blocking triggering -> BJT.AS blocking triggering
     
 
 
-Non blocking event is triggered using ->> operator. As non blocking event triggering works in non blocking region and wait or @ works in active region so even though when waiting of an event and triggering of an event takes place at same time so @ does not blocks the process so --> is called as non blocking triggering. This is the difference between blocking and non blocking events.  
+Non blocking event is triggered using ->> operator. As non blocking event triggering works in non blocking region and wait or @ works in active region so even though when waiting of an event and triggering of an event takes place at same time so @ does not blocks the process so ->> is called as non blocking triggering. This is the difference between blocking and non blocking events.  
 
 **syntax:**  
  `->>event name`  
