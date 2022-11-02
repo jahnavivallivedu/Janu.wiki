@@ -5,7 +5,15 @@ Start of simulation phase is also a function in which simulation takes place at 
 2.set debugger breakpoint  
 3.set initial run time configuration values.  
 4.In this phase simulation engines ,debuggers, runtime tools have started and synced  
-5.verification  environment is configured and ready to be started
+5.verification  environment is configured and ready to be started  
+**Class Hierarchy**:   
+The complete phasing mechanism is subdivided into 3 phases: uvm_topdown_phase, uvm_bottomup_phase and uvm_task_phase.  
+uvm_void   
+uvm_object  
+uvm_phase  
+uvm_bottom_up phase    
+**Class Declaration**:   
+`class uvm_start_of_simulation_phase extends uvm_bottomup_phase`
 
 
    
