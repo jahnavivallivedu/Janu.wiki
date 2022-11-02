@@ -6,7 +6,7 @@ Basically phases are used for synchronization between testbench components. Thes
 2. It is used to make final time adjustments and changes to structure, configuration in testbench architecture before simulation.  
 3. It  opens the files and define additional configuration settings
 4. It is used to display startup simulation messages.  
-**Class Hierarchy**: 
+**Class Hierarchy**:   
 The complete phasing mechanism is subdivided into 3 phases: uvm_topdown_phase, uvm_bottomup_phase and uvm_task_phase.  
 uvm_void   
 uvm_object  
