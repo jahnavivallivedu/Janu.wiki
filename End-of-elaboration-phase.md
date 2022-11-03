@@ -1,4 +1,4 @@
-# End of elaboration phase :  
+## End of elaboration phase :  
 Basically phases are used for synchronization between testbench components. These phases are nothing but predefined functions and tasks provided in uvm_component. Each component will goes through these predefined phases and it proceed to next phase only when current phase gets executed.      
                         End of elaboration phase is a function which executes at 0 simulation time. It comes under BUILD phase.In the predefined order this phase comes before start of simulation phase and comes after connect phase. End of elaboration phase executes in bottom to top methodology. In End of elaboration phase verification environment has ben assembled                
 ### Functions of End of elaboration phase:  
