@@ -3,7 +3,9 @@ UVM object has copy method to copy the content of one object to another object. 
 **syntax:**  
 `Destination.copy(source);`   
 **code snippet:**  
-```  
+```
+`include "uvm_macros.svh"
+ import uvm_pkg::*;  
 class mem_seq_item extends uvm_sequence_item;
   rand bit [3:0] a;
   rand bit       b;
