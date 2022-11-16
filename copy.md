@@ -62,8 +62,9 @@ object clone method is same as object copy but the only difference is that clone
 **syntax**  
 `$cast(destination,source.clone());`  
 **code :**  
-```  
-
+```   
+`include "uvm_macros.svh"
+ import uvm_pkg::*; 
 class mem_seq_item extends uvm_sequence_item;
   rand bit [3:0] a;
   rand bit       b;
