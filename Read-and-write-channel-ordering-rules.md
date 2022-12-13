@@ -1,0 +1,9 @@
+# Read and write channel ordering rules  
+Generally AXI had 5 separate channels in which 3 channels are used for write and 2 channels are used for read operations. As there are different channels for write and read so Read and write channels have no ordering rules in relation to each other. As AXI supports parallelism so read and write operations can be performed anytime it means both read and write operations can be performed at same time .so if we want continuous write read operation the read signal does not wait for any write response channel. When master wants to perform specific order of write read operations we have to make sure that this transaction should be completed before issuing the new transaction. But in a transaction for every read and write operations all the channels should satisfy the handshake mechanism by making the both valid and ready signal high. As AXI has separate write and  read channels so even we can perform both the write and read operations on same address location but we cannot determine whether the write operation takes first or read takes place first.  
+ when the master requires a specific ordering for a write read-write transaction sequence from an address the sequence of operations is as follows:  
+1. The master starts the first write transaction.  
+2. The master ensures that the slave has completed the write transaction by waiting for the signal on
+the Write Response channel.
+3. The master starts the read transaction.
+4. The master waits for the final response on the Read Data channel.  
+5. The master starts the second transaction of write operation
