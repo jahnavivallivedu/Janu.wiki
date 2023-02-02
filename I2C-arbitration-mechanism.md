@@ -4,7 +4,7 @@ In I2C we have multi-master and multi-slave concept which uses only two lines to
 
 <img src="https://user-images.githubusercontent.com/110411714/216257062-084158a8-167c-4554-9dfd-5ba4bdb314a0.png" width="400" height="300">
 
-                    Fig-1: I2C Multi-master and Multi-slave connection.  
+       Fig-1: I2C Multi-master and Multi-slave connection.  
 
 * Several I2C multi-masters can be connected to the same I2C bus and operate concurrently. So, if both trying to transmit different data onto **SDA** line then data will be lost.  
 
@@ -16,7 +16,7 @@ In I2C we have multi-master and multi-slave concept which uses only two lines to
 
 ![i2c arbitration](https://user-images.githubusercontent.com/110411714/216257919-201e66fb-0bb5-4df5-a73a-d947e5013a85.jpeg)
 
-                    Fig-2: Arbitration Explination using waveform.  
+                    Fig-2: Arbitration Explanation using waveform.  
 
 * After synchronizing the clocks, arbitration is done on **SDA** line, both controllers transmit data normally on **SDA** line, sending their communication to the intended target device.  
 
