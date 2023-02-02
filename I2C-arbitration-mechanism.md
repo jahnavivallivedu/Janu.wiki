@@ -2,7 +2,7 @@
 
 In I2C we have multi-master and multi-slave concept which uses only two lines to communicate with each other.  
 
-![multi_m and multi_s](https://user-images.githubusercontent.com/110411714/216257062-084158a8-167c-4554-9dfd-5ba4bdb314a0.png)
+<img src="https://user-images.githubusercontent.com/110411714/216257062-084158a8-167c-4554-9dfd-5ba4bdb314a0.png" width="400" height="300">
 
                     Fig-1: I2C Multi-master and Multi-slave connection.  
 
