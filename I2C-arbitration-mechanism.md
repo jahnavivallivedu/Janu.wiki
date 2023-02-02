@@ -22,7 +22,7 @@ In I2C we have multi-master and multi-slave concept which uses only two lines to
 
 * Similar to SCL, SDA is also a **wired-AND connection**.  
 
-* Both controllers also monitor **SDA** for the resulting communication. The first controller to transmit a low bit while the other controller transmit a high bit wins arbitration.  
+* Both controllers also monitor **SDA** for the resulting communication. The first controller which transmit a low bit wins arbitration where as the other controller transmit a high bit  so it loses arbitration.  
 
 * From above Fig-2 Master 1 is sending **' 0 '** bit and Master 2 is sending **' 1 '** bit at 4th clock pulse. So, both the SCL and SDA lines are Wired-AND connection. So, the Master which sends bit **' 0 '** will get the SDA line and the other will be waiting until **stop** condition.  
 
